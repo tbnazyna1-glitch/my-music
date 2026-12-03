@@ -1,0 +1,168 @@
+/* Нижний стеклянный плеер */
+.player-bar {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 780px;
+  height: 74px;
+  background: rgba(22, 22, 29, 0.88);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+  z-index: 50;
+}
+
+/* Полоса перемотки с анимированным кружком */
+.progress-wrap {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  right: 12px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: height 0.15s ease;
+  z-index: 10;
+}
+
+.player-bar:hover .progress-wrap,
+.progress-wrap:hover {
+  height: 7px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ffcc00, #ff9900);
+  border-radius: 4px;
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffcc00;
+  box-shadow: 0 0 12px rgba(255, 204, 0, 0.85);
+  transform: translateY(-50%) scale(0);
+  opacity: 0;
+  transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.progress-wrap:hover .progress-fill::after {
+  transform: translateY(-50%) scale(1);
+  opacity: 1;
+}
+
+/* Левая часть (обложка и название) */
+.player-left { display: flex; align-items: center; gap: 12px; width: 36%; min-width: 170px; }
+.player-left img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; background: #222; }
+.np-info { min-width: 0; }
+.np-title { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-artist { font-size: 11px; color: #999; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Центр (кнопки управления и повтор) */
+.player-center { display: flex; align-items: center; gap: 14px; }
+.ctrl-btn {
+  background: none;
+  border: none;
+  color: #bbb;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: 0.15s;
+}
+.ctrl-btn:hover { color: #fff; transform: scale(1.1); }
+
+.play-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffcc00;
+  color: #000;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s;
+}
+.play-btn:hover { transform: scale(1.08); }
+
+.repeat-btn { position: relative; font-size: 16px; }
+.repeat-btn.active {
+  background: rgba(255, 204, 0, 0.16);
+  box-shadow: 0 0 0 1px rgba(255, 204, 0, 0.4);
+}
+.repeat-btn.active::after {
+  content: '1';
+  position: absolute;
+  bottom: 1px;
+  right: 2px;
+  font-size: 9px;
+  font-weight: 800;
+  color: #ffcc00;
+}
+
+/* Правая часть (время и капсула громкости) */
+.player-right { display: flex; align-items: center; justify-content: flex-end; gap: 12px; width: 34%; }
+.time-text { font-size: 11px; color: #888; font-variant-numeric: tabular-nums; }
+
+.vol-control {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 5px 10px;
+  transition: background 0.2s, border-color 0.2s;
+}
+.vol-control:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 204, 0, 0.35);
+}
+
+.mute-btn { background: none; border: none; font-size: 15px; cursor: pointer; line-height: 1; }
+
+.vol-slider-wrap {
+  width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  transition: width 0.22s ease, margin 0.22s ease;
+}
+.vol-control:hover .vol-slider-wrap { width: 68px; margin-left: 6px; }
+
+.vol-slider {
+  -webkit-appearance: none;
+  width: 68px;
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #ffcc00 80%, rgba(255, 255, 255, 0.18) 80%);
+  outline: none;
+  cursor: pointer;
+}
+.vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
